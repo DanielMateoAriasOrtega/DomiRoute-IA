@@ -21,6 +21,9 @@ def heuristica(actual, destino):
 
 def buscar_ruta(grafo, inicio, destino):
     """Busca la ruta de menor cantidad de tramos usando A*."""
+    if inicio not in grafo or destino not in grafo:
+        return None
+
     cola = [(0, inicio)]
     costos = {inicio: 0}
     anteriores = {inicio: None}

@@ -1,0 +1,85 @@
+=============================================
+          DOMIROUTE IA
+ Sistema inteligente de rutas
+=============================================
+
+Lugares disponibles:
+- Restaurante
+- Calle 1
+- Calle 2
+- Calle 3
+- Calle 4
+- Calle 5
+- Cliente
+
+===== SELECCIONAR ORIGEN =====
+1. Restaurante
+2. Calle 1
+3. Calle 2
+4. Calle 3
+5. Calle 4
+6. Calle 5
+7. Cliente
+Seleccionado: Restaurante
+
+===== SELECCIONAR DESTINO =====
+1. Calle 1
+2. Calle 2
+3. Calle 3
+4. Calle 4
+5. Calle 5
+6. Cliente
+Seleccionado: Calle 2
+
+===== PEDIDO CONFIGURADO =====
+Origen: Restaurante
+Destino: Calle 2
+
+===== COMPARACION DE RUTAS =====
+
+Ruta 1:
+Restaurante -> Calle 1 -> Calle 2
+Distancia: 40 metros
+Tiempo: 8 minutos
+>>> RUTA MAS RAPIDA <<<
+
+Ruta 2:
+Restaurante -> Calle 1 -> Calle 3 -> Calle 5 -> Cliente -> Calle 4 -> Calle 2
+Distancia: 120 metros
+Tiempo: 29 minutos
+
+Ahorro maximo estimado: 21 minutos
+
+===== FIN DE COMPARACION =====
+
+Ruta seleccionada:
+Restaurante -> Calle 1 -> Calle 2
+Tramos: 2
+Distancia estimada: 40 metros
+Tiempo estimado: 8 minutos
+
+Detalle por tramo:
+- Restaurante -> Calle 1: 20 metros, 3 minutos
+- Calle 1 -> Calle 2: 20 metros, 5 minutos
+
+Tabla resumen de recorridos:
+recorrido                                               | distancia_metros | tiempo_minutos | cantidad_pedidos
+--------------------------------------------------------+------------------+----------------+-----------------
+Restaurante -> Calle 1 -> Calle 2                       | 40               | 8              | 1               
+Restaurante -> Calle 1 -> Calle 3 -> Calle 5 -> Cliente | 80               | 18             | 1               
+
+Análisis comparativo:
+Distancia promedio: 60.0 metros
+Tiempo promedio: 13.0 minutos
+Pedidos promedio por recorrido: 1.0
+Recorrido más rápido: Restaurante -> Calle 1 -> Calle 2 (8.0 minutos)
+Recorrido más lento: Restaurante -> Calle 1 -> Calle 3 -> Calle 5 -> Cliente (18.0 minutos)
+
+Clasificación K-Means:
+recorrido                                               | grupo_kmeans
+--------------------------------------------------------+-------------
+Restaurante -> Calle 1 -> Calle 2                       | Grupo 1     
+Restaurante -> Calle 1 -> Calle 3 -> Calle 5 -> Cliente | Grupo 2     
+
+Gráfico generado: C:\Users\demondcn\Desktop\DomiRoute-IA\InformeEvidencia\Stiven\02_kmeans_dos_rutas.svg
+Historial guardado en: C:\Users\demondcn\AppData\Local\Temp\tmpiens69rk\recorridos.csv

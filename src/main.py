@@ -368,6 +368,10 @@ def analizar_recorridos(datos):
         for fila in analisis
     ]
 
+    # Validar incluso cuando no hay suficientes recorridos para K-Means.
+    if any(not math.isfinite(valor) for fila in valores for valor in fila):
+        raise ValueError("Las métricas deben ser números finitos.")
+
     vectores_unicos = {tuple(fila) for fila in valores}
 
     # No crear más grupos que recorridos distintos.
@@ -609,6 +613,10 @@ def main():
         print(f"\nAhorro maximo estimado: {ahorro} minutos")
 
     print("\n===== FIN DE COMPARACION =====")
+    # Registrar la misma ruta que la comparación recomienda por su tiempo.
+    if comparacion:
+        ruta = comparacion[0]["ruta"]
+
     #variable tiempo_total, detalle
     tiempo_total, detalle = calcular_tiempo_ruta(ruta, TIEMPOS_POR_TRAMO)
     datos = registrar_pedido(ruta, tiempo_total)
