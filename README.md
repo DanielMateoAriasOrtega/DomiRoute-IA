@@ -302,7 +302,7 @@ pytest. (s. f.). pytest documentation. https://docs.pytest.org/
 
 *Colaboradores del proyecto académico:* Esmeralda y Cristian.
 
-*Repositorio:* [Agregar aquí la URL del repositorio de GitHub].
+## 📌 Descripción 
 
 Las contribuciones de cada integrante deben reflejarse en el historial real de Git y GitHub, de acuerdo con el trabajo realizado por cada persona.
 
@@ -342,7 +342,7 @@ python src/main.py
 
 Se realizó una consulta de ruta y se verificó que el sistema registrara automáticamente la información del recorrido, almacenando datos como el recorrido realizado, la distancia estimada, el tiempo estimado y la cantidad de pedidos. Finalmente, se comprobó que el historial fuese guardado correctamente en el archivo datos_recorridos.csv, validando el funcionamiento del almacenamiento de datos mediante CSV.
 
-Resultado
+## 📌 Resultado
 
 La funcionalidad de gestión de datos mediante CSV opera correctamente, permitiendo registrar y conservar la información de los recorridos consultados.
 
@@ -355,7 +355,7 @@ Una vez realizada la consulta, se verificó que la aplicación mostrara correcta
 
 También se validó el funcionamiento de la clasificación mediante K‑Means cuando existían suficientes registros almacenados en el historial.
 
-Resultado
+## 📌 Resultado
 
 La consulta y visualización de domicilios funciona correctamente, mostrando al usuario toda la información necesaria para analizar los recorridos generados por el sistema.
 
@@ -368,7 +368,7 @@ pip install -r requirements.txt
 
 Adicionalmente, durante la revisión del archivo datos_recorridos.csv se identificó un error al intentar ejecutarlo como si fuera un comando de PowerShell. Se verificó que el inconveniente no correspondía al código de la aplicación, sino a la forma de acceso al archivo desde la terminal.
 
-Resultado
+## 📌 Resultado
 
 Después de instalar las dependencias y validar el entorno de trabajo, las funcionalidades revisadas ejecutaron correctamente sin presentar errores de funcionamiento.
 
