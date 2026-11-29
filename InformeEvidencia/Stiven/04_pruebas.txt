@@ -1,0 +1,40 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\demondcn\Desktop\DomiRoute-IA\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\demondcn\Desktop\DomiRoute-IA
+collecting ... collected 32 items
+
+test/test_hu03_hu04.py::test_busqueda_minimiza_tramos_en_todo_el_mapa PASSED [  3%]
+test/test_hu03_hu04.py::test_busqueda_rechaza_lugares_inexistentes[Inexistente-Inexistente] PASSED [  6%]
+test/test_hu03_hu04.py::test_busqueda_rechaza_lugares_inexistentes[Inexistente-Cliente] PASSED [  9%]
+test/test_hu03_hu04.py::test_busqueda_rechaza_lugares_inexistentes[Restaurante-Inexistente] PASSED [ 12%]
+test/test_hu03_hu04.py::test_busqueda_sin_conexion PASSED                [ 15%]
+test/test_hu03_hu04.py::test_aplicacion_guarda_la_ruta_mas_rapida[False] PASSED [ 18%]
+test/test_hu03_hu04.py::test_aplicacion_guarda_la_ruta_mas_rapida[True] PASSED [ 21%]
+test/test_hu03_hu04.py::test_analisis_rechaza_metricas_no_finitas_en_un_solo_recorrido[nan-distancia_metros] PASSED [ 25%]
+test/test_hu03_hu04.py::test_analisis_rechaza_metricas_no_finitas_en_un_solo_recorrido[nan-tiempo_minutos] PASSED [ 28%]
+test/test_hu03_hu04.py::test_analisis_rechaza_metricas_no_finitas_en_un_solo_recorrido[nan-cantidad_pedidos] PASSED [ 31%]
+test/test_hu03_hu04.py::test_analisis_rechaza_metricas_no_finitas_en_un_solo_recorrido[inf-distancia_metros] PASSED [ 34%]
+test/test_hu03_hu04.py::test_analisis_rechaza_metricas_no_finitas_en_un_solo_recorrido[inf-tiempo_minutos] PASSED [ 37%]
+test/test_hu03_hu04.py::test_analisis_rechaza_metricas_no_finitas_en_un_solo_recorrido[inf-cantidad_pedidos] PASSED [ 40%]
+test/test_hu03_hu04.py::test_analisis_rechaza_metricas_no_finitas_en_un_solo_recorrido[-inf-distancia_metros] PASSED [ 43%]
+test/test_hu03_hu04.py::test_analisis_rechaza_metricas_no_finitas_en_un_solo_recorrido[-inf-tiempo_minutos] PASSED [ 46%]
+test/test_hu03_hu04.py::test_analisis_rechaza_metricas_no_finitas_en_un_solo_recorrido[-inf-cantidad_pedidos] PASSED [ 50%]
+test/test_hu03_hu04.py::test_analisis_sin_variedad_no_inventa_grupos[datos0] PASSED [ 53%]
+test/test_hu03_hu04.py::test_analisis_sin_variedad_no_inventa_grupos[datos1] PASSED [ 56%]
+test/test_hu03_hu04.py::test_kmeans_separa_datos_y_es_reproducible_con_cambio_de_escala PASSED [ 59%]
+test/test_hu03_hu04.py::test_kmeans_limita_grupos_a_puntos_distintos PASSED [ 62%]
+test/test_hu03_hu04.py::test_kmeans_rechaza_matrices_invalidas[puntos0] PASSED [ 65%]
+test/test_hu03_hu04.py::test_kmeans_rechaza_matrices_invalidas[puntos1] PASSED [ 68%]
+test/test_rutas.py::test_lugar_existente PASSED                          [ 71%]
+test/test_rutas.py::test_lugar_inexistente PASSED                        [ 75%]
+test/test_rutas.py::test_ruta_existente PASSED                           [ 78%]
+test/test_rutas.py::test_ruta_comienza_correctamente PASSED              [ 81%]
+test/test_rutas.py::test_calcular_tiempo_ruta PASSED                     [ 84%]
+test/test_rutas.py::test_registrar_pedido_guarda_distancia_y_acumula_pedidos PASSED [ 87%]
+test/test_rutas.py::test_crear_tabla_resumen_ordena_por_tiempo PASSED    [ 90%]
+test/test_rutas.py::test_analizar_recorridos_calcula_promedio_y_grupos PASSED [ 93%]
+test/test_rutas.py::test_analizar_recorridos_vacio_no_falla PASSED       [ 96%]
+test/test_rutas.py::test_aplicacion_completa_guarda_csv_y_grafica PASSED [100%]
+
+============================= 32 passed in 0.79s ==============================

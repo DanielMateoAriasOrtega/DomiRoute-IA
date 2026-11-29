@@ -1,0 +1,53 @@
+DOMIROUTE-IA — ENTREGA INDIVIDUAL DE STIVEN
+Historias: HU-03 (cálculo de rutas) y HU-04 (K-Means)
+Fecha de revisión: 29 de noviembre de 2026
+Rama: feature/hu03-hu04-steven (nombre solicitado por el equipo)
+
+FUNCIONALIDADES REVISADAS
+Las funciones ya existían. Se conservaron A*, la comparación de rutas,
+el cálculo de tiempos, la normalización y el agrupamiento K-Means.
+
+CORRECCIONES
+1. Restaurante → Cliente: la comparación recomendaba el recorrido de
+   18 minutos por Calle 3 y Calle 5, pero se guardaba el de 19 minutos
+   por Calle 2 y Calle 4. Ahora se selecciona y registra el primero de
+   la comparación, ordenada por tiempo y después por distancia.
+2. buscar_ruta devolvía una ruta ficticia si origen y destino eran el
+   mismo lugar inexistente. Ahora devuelve None para lugares inválidos.
+3. analizar_recorridos permitía NaN e infinito si no se ejecutaba K-Means.
+   Ahora valida las métricas incluso con un único recorrido.
+
+VALIDACIÓN
+32 pruebas aprobadas: 10 existentes y 22 nuevas.
+Python 3.12.10, pytest 9.2.0, Windows.
+Las regresiones reprodujeron los fallos antes de corregirlos.
+Se revisaron los 49 pares de origen/destino del mapa actual, conexiones
+ausentes, lugares inexistentes, selección y registro de la ruta rápida
+con pandas y con el respaldo CSV, rechazo de métricas no finitas,
+datos repetidos, normalización, reproducibilidad y separación de grupos.
+
+EVIDENCIAS
+- 01_captura_rutas.png: comparación de 18/19 minutos y ruta seleccionada.
+- 02_captura_kmeans.png: agrupación de tres recorridos registrados.
+- 03_captura_pruebas.png: ejecución completa de las 32 pruebas.
+- 01_ruta_mas_rapida.txt, 02_kmeans_dos_rutas.txt y
+  03_kmeans_tres_rutas.txt: salida original completa de la aplicación.
+- 04_pruebas.txt: resultado original completo de pytest.
+- Archivos SVG: gráficos producidos por la aplicación durante la prueba.
+Las capturas son vistas en navegador de la salida real guardada; no son
+capturas de una interfaz gráfica propia del proyecto.
+Los datos de demostración se guardaron en un directorio temporal.
+
+REPRODUCIR DESDE LA RAÍZ DEL REPOSITORIO
+  .\.venv\Scripts\python.exe -m pytest -v
+  .\.venv\Scripts\python.exe InformeEvidencia\Stiven\generar_evidencias.py
+
+ALCANCE Y LÍMITES
+K-Means agrupa recorridos por distancia, tiempo y pedidos; las etiquetas
+de grupo no son un ranking ni calculan el orden de entregas.
+A* conserva su criterio de menor número de tramos. La aplicación elige
+la ruta más rápida entre las alternativas que ya calcula el proyecto.
+La revisión se limita al mapa académico actual; no se evaluó rendimiento
+con redes grandes. La enumeración de todas las rutas puede ser costosa.
+Las HU-01, HU-02 y HU-05 quedan a cargo de sus responsables. No se
+modificaron sus funciones ni se integraron cambios directamente en main.
