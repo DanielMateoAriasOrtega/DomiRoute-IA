@@ -1,0 +1,82 @@
+=============================================
+          DOMIROUTE IA
+ Sistema inteligente de rutas
+=============================================
+
+Lugares disponibles:
+- Restaurante
+- Calle 1
+- Calle 2
+- Calle 3
+- Calle 4
+- Calle 5
+- Cliente
+
+===== SELECCIONAR ORIGEN =====
+1. Restaurante
+2. Calle 1
+3. Calle 2
+4. Calle 3
+5. Calle 4
+6. Calle 5
+7. Cliente
+Seleccionado: Restaurante
+
+===== SELECCIONAR DESTINO =====
+1. Calle 1
+2. Calle 2
+3. Calle 3
+4. Calle 4
+5. Calle 5
+6. Cliente
+Seleccionado: Cliente
+
+===== PEDIDO CONFIGURADO =====
+Origen: Restaurante
+Destino: Cliente
+
+===== COMPARACION DE RUTAS =====
+
+Ruta 1:
+Restaurante -> Calle 1 -> Calle 3 -> Calle 5 -> Cliente
+Distancia: 80 metros
+Tiempo: 18 minutos
+>>> RUTA MAS RAPIDA <<<
+
+Ruta 2:
+Restaurante -> Calle 1 -> Calle 2 -> Calle 4 -> Cliente
+Distancia: 80 metros
+Tiempo: 19 minutos
+
+Ahorro maximo estimado: 1 minutos
+
+===== FIN DE COMPARACION =====
+
+Ruta seleccionada:
+Restaurante -> Calle 1 -> Calle 3 -> Calle 5 -> Cliente
+Tramos: 4
+Distancia estimada: 80 metros
+Tiempo estimado: 18 minutos
+
+Detalle por tramo:
+- Restaurante -> Calle 1: 20 metros, 3 minutos
+- Calle 1 -> Calle 3: 20 metros, 4 minutos
+- Calle 3 -> Calle 5: 20 metros, 6 minutos
+- Calle 5 -> Cliente: 20 metros, 5 minutos
+
+Tabla resumen de recorridos:
+recorrido                                               | distancia_metros | tiempo_minutos | cantidad_pedidos
+--------------------------------------------------------+------------------+----------------+-----------------
+Restaurante -> Calle 1 -> Calle 3 -> Calle 5 -> Cliente | 80               | 18             | 1               
+
+Análisis comparativo:
+Distancia promedio: 80.0 metros
+Tiempo promedio: 18.0 minutos
+Pedidos promedio por recorrido: 1.0
+Recorrido más rápido: Restaurante -> Calle 1 -> Calle 3 -> Calle 5 -> Cliente (18 minutos)
+Recorrido más lento: Restaurante -> Calle 1 -> Calle 3 -> Calle 5 -> Cliente (18 minutos)
+
+K-Means necesita al menos dos recorridos registrados con métricas diferentes. Consulta otras rutas para crear grupos.
+
+Gráfico generado: C:\Users\demondcn\Desktop\DomiRoute-IA\InformeEvidencia\Stiven\01_ruta_mas_rapida.svg
+Historial guardado en: C:\Users\demondcn\AppData\Local\Temp\tmpiens69rk\recorridos.csv
