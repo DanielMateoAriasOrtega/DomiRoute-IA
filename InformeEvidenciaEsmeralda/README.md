@@ -1,0 +1,1 @@
+Evidencias HU-01 y HU-02 realizadas por Esmeralda Rivera García.<img width="1339" height="799" alt="Hu-01- Hu-02" src="https://github.com/user-attachments/assets/31aac7a6-489a-497a-8ce7-7583bd7e1ec3" />
