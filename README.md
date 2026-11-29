@@ -305,3 +305,26 @@ pytest. (s. f.). pytest documentation. https://docs.pytest.org/
 *Repositorio:* [Agregar aquí la URL del repositorio de GitHub].
 
 Las contribuciones de cada integrante deben reflejarse en el historial real de Git y GitHub, de acuerdo con el trabajo realizado por cada persona.
+
+
+## Historias de usuario
+
+### HU-05. Exportación de resultados
+
+**Como usuario**, quiero guardar los resultados de la planificación de rutas en archivos CSV y SVG para consultar y compartir la información obtenida.
+
+**Criterios de aceptación:**
+- El sistema permite guardar los resultados en formato CSV.
+- El sistema genera una representación gráfica en formato SVG.
+- Los archivos se almacenan en el directorio del proyecto.
+- Los resultados pueden consultarse posteriormente.
+
+**Implementación:**
+
+La funcionalidad se encuentra desarrollada en `src/main.py`. Se identificaron operaciones de lectura y escritura CSV y una función para generar gráficos SVG.
+
+**Evidencias identificadas:**
+- `analisis_recorridos.svg`: gráfico generado por el proyecto.
+- `datos_recorridos.csv`: archivo de resultados pendiente de verificar mediante la ejecución del programa.
+
+**Estado:** implementación identificada; pruebas pendientes.
