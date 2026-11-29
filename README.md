@@ -302,7 +302,7 @@ pytest. (s. f.). pytest documentation. https://docs.pytest.org/
 
 *Colaboradores del proyecto académico:* Esmeralda y Cristian.
 
-*Repositorio:* [Agregar aquí la URL del repositorio de GitHub].
+## 📌 Descripción 
 
 Las contribuciones de cada integrante deben reflejarse en el historial real de Git y GitHub, de acuerdo con el trabajo realizado por cada persona.
 
@@ -328,3 +328,55 @@ La funcionalidad se encuentra desarrollada en `src/main.py`. Se identificaron op
 - `datos_recorridos.csv`: archivo de resultados pendiente de verificar mediante la ejecución del programa.
 
 **Estado:** implementación identificada; pruebas pendientes.
+
+HU‑01. Carga de domicilios desde CSV
+Actividades realizadas
+
+Se revisó la funcionalidad relacionada con el manejo de archivos CSV dentro del proyecto. Para ello se analizó la función registrar_pedido() ubicada en src/main.py, identificando las operaciones de lectura y escritura sobre el archivo datos_recorridos.csv.
+
+Posteriormente se ejecutó la aplicación mediante el comando:
+
+Shell
+python src/main.py
+ 
+
+Se realizó una consulta de ruta y se verificó que el sistema registrara automáticamente la información del recorrido, almacenando datos como el recorrido realizado, la distancia estimada, el tiempo estimado y la cantidad de pedidos. Finalmente, se comprobó que el historial fuese guardado correctamente en el archivo datos_recorridos.csv, validando el funcionamiento del almacenamiento de datos mediante CSV.
+
+## 📌 Resultado
+
+La funcionalidad de gestión de datos mediante CSV opera correctamente, permitiendo registrar y conservar la información de los recorridos consultados.
+
+HU‑02. Consulta y visualización de domicilios
+Actividades realizadas
+
+Se ejecutó la aplicación y se verificó el proceso de consulta de rutas disponible para el usuario. Durante la prueba se seleccionó un origen y un destino utilizando el menú de lugares definidos dentro del sistema.
+
+Una vez realizada la consulta, se verificó que la aplicación mostrara correctamente la ruta encontrada, la distancia estimada, el tiempo estimado y el detalle de cada tramo recorrido. Asimismo, se revisó la generación de la tabla resumen de recorridos y el análisis comparativo generado por el sistema.
+
+También se validó el funcionamiento de la clasificación mediante K‑Means cuando existían suficientes registros almacenados en el historial.
+
+## 📌 Resultado
+
+La consulta y visualización de domicilios funciona correctamente, mostrando al usuario toda la información necesaria para analizar los recorridos generados por el sistema.
+
+Corrección de errores
+
+Durante el proceso de validación se identificó un inconveniente relacionado con el entorno de ejecución, ya que la herramienta pytest no se encontraba instalada. Para solucionarlo se instalaron las dependencias del proyecto mediante:
+
+Shell
+pip install -r requirements.txt
+
+Adicionalmente, durante la revisión del archivo datos_recorridos.csv se identificó un error al intentar ejecutarlo como si fuera un comando de PowerShell. Se verificó que el inconveniente no correspondía al código de la aplicación, sino a la forma de acceso al archivo desde la terminal.
+
+## 📌 Resultado
+
+Después de instalar las dependencias y validar el entorno de trabajo, las funcionalidades revisadas ejecutaron correctamente sin presentar errores de funcionamiento.
+
+Gestión de versiones
+
+Para realizar la actividad se creó la rama:
+
+Plain Text
+feature/hu01-hu02-esmeralda
+
+Posteriormente se realizaron los commits correspondientes a la verificación de las historias de usuario HU‑01 y HU‑02 y se publicaron los cambios en el repositorio remoto del proyecto mediante GitHub.
