@@ -1,4 +1,3 @@
-import csv
 import html
 import math
 import random
@@ -14,6 +13,7 @@ else:
 
 from busqueda import buscar_ruta, buscar_rutas_alternativas
 from conocimiento import GRAFO
+from historial import COLUMNAS_RESUMEN, guardar_pedido
 from reglas import estacion_valida
 
 # Cada conexión entre dos lugares equivale a 20 metros.
@@ -37,12 +37,6 @@ TIEMPOS_POR_TRAMO = {
     ("Cliente", "Calle 5"): 5,
 }
 
-COLUMNAS_RESUMEN = [
-    "recorrido",
-    "distancia_metros",
-    "tiempo_minutos",
-    "cantidad_pedidos",
-]
 ARCHIVO_DATOS = Path(__file__).resolve().parent.parent / "datos_recorridos.csv"
 ARCHIVO_GRAFICO = Path(__file__).resolve().parent.parent / "analisis_recorridos.svg"
 
@@ -75,80 +69,7 @@ def registrar_pedido(ruta, tiempo_total, archivo=None):
     recorrido = " -> ".join(ruta)
     distancia = (len(ruta) - 1) * DISTANCIA_POR_TRAMO_METROS
 
-    if archivo.exists():
-        if pd is not None:
-            datos = pd.read_csv(archivo).to_dict(orient="records")
-        else:
-            with archivo.open("r", newline="", encoding="utf-8-sig") as csv_file:
-                datos = list(csv.DictReader(csv_file))
-
-        # Evita continuar con un CSV incompatible o editado con columnas faltantes.
-        if datos and list(datos[0].keys()) != COLUMNAS_RESUMEN:
-            raise ValueError(
-                f"El archivo {archivo} debe tener estas columnas: "
-                f"{', '.join(COLUMNAS_RESUMEN)}"
-            )
-        if not datos:
-            with archivo.open("r", newline="", encoding="utf-8-sig") as csv_file:
-                columnas = next(csv.reader(csv_file), [])
-            if columnas and columnas != COLUMNAS_RESUMEN:
-                raise ValueError(
-                    f"El archivo {archivo} debe tener estas columnas: "
-                    f"{', '.join(COLUMNAS_RESUMEN)}"
-                )
-    else:
-        datos = []
-
-    for fila in datos:
-        for columna in ("distancia_metros", "tiempo_minutos", "cantidad_pedidos"):
-            try:
-                valor = float(fila[columna])
-            except (KeyError, TypeError, ValueError) as error:
-                raise ValueError(
-                    f"El archivo {archivo} contiene un valor inválido "
-                    f"en la columna {columna}."
-                ) from error
-            if columna == "cantidad_pedidos":
-                if not valor.is_integer():
-                    raise ValueError(
-                        f"El archivo {archivo} debe tener cantidades de "
-                        "pedidos enteras."
-                    )
-                fila[columna] = int(valor)
-            else:
-                fila[columna] = valor
-
-    coincidencia = next(
-        (fila for fila in datos if fila["recorrido"] == recorrido),
-        None,
-    )
-    if coincidencia is not None:
-        # Cada consulta de una ruta cuenta como un nuevo pedido de ese recorrido.
-        coincidencia["cantidad_pedidos"] += 1
-        # Actualizamos las métricas por si cambian los tiempos configurados.
-        coincidencia["distancia_metros"] = distancia
-        coincidencia["tiempo_minutos"] = tiempo_total
-    else:
-        datos.append(
-            {
-                "recorrido": recorrido,
-                "distancia_metros": distancia,
-                "tiempo_minutos": tiempo_total,
-                "cantidad_pedidos": 1,
-            }
-        )
-
-    if pd is not None:
-        pd.DataFrame(datos, columns=COLUMNAS_RESUMEN).to_csv(
-            archivo,
-            index=False,
-        )
-    else:
-        with archivo.open("w", newline="", encoding="utf-8") as csv_file:
-            writer = csv.DictWriter(csv_file, fieldnames=COLUMNAS_RESUMEN)
-            writer.writeheader()
-            writer.writerows(datos)
-    return datos
+    return guardar_pedido(archivo, recorrido, distancia, tiempo_total)
 
 
 def crear_tabla_resumen(datos):
@@ -513,7 +434,7 @@ def main():
         print(
             "\nAviso: pandas no se pudo cargar "
             f"({ERROR_IMPORTACION_PANDAS}). "
-            "El programa usará el respaldo CSV de Python."
+            "La tabla se ordenará con Python."
         )
 
     # Presentamos el sistema y los puntos disponibles.
@@ -619,7 +540,11 @@ def main():
 
     #variable tiempo_total, detalle
     tiempo_total, detalle = calcular_tiempo_ruta(ruta, TIEMPOS_POR_TRAMO)
-    datos = registrar_pedido(ruta, tiempo_total)
+    try:
+        datos = registrar_pedido(ruta, tiempo_total)
+    except (ValueError, OSError) as error:
+        print(f"No se registró el pedido. {error}")
+        return
     tabla = crear_tabla_resumen(datos)
     analisis, estadisticas = analizar_recorridos(tabla)
 
